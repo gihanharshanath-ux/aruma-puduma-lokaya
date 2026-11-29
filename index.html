@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
+<link rel="manifest" href="manifest.json">  
 <meta name="google-site-verification" content="c2tr8iFp-kxgRPqujhlsaFhsfOVHXO-_e7P728Vnv28" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -589,5 +590,19 @@ img{max-width:100%;display:block}
     });
   });
 </script>
+  <script>
+    // Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(registration => {
+        console.log('ServiceWorker registration successful');
+      })
+      .catch(err => {
+        console.log('ServiceWorker registration failed: ', err);
+      });
+  });
+}
+  </script>
 </body>
 </html>
