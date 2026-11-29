@@ -1,0 +1,21 @@
+{
+  "name": "අරුම පුදුම ලෝකය",
+  "short_name": "අරුම ලෝකය",
+  "description": "ලෝකයේ හිතාගන්න බැරි දේවල් ගැන සරල සිංහලෙන්.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0b1f",
+  "theme_color": "#f5b642",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
