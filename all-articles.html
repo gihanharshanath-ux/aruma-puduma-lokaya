@@ -482,49 +482,7 @@ img{max-width:100%; display:block}
 </footer>
 
 <script>
-    // Category Filtering Logic
-  window.addEventListener('DOMContentLoaded', () => {
-    // URL එකෙන් category එක ගන්නවා
-    const urlParams = new URLSearchParams(window.location.search);
-    const selectedCategory = urlParams.get('category');
-    
-    if (selectedCategory) {
-      // අදාළ කාණ්ඩයේ ලිපි විතරක් පෙන්නන්න
-      const cards = document.querySelectorAll('.card');
-      let foundAny = false;
-
-      cards.forEach(card => {
-        if (card.dataset.category === selectedCategory) {
-          card.style.display = 'flex';
-          foundAny = true;
-        } else {
-          card.style.display = 'none';
-        }
-      });
-
-      // පිටුවේ මාතෘකාව වෙනස් කිරීම (උදා: "විද්‍යාව ලිපි")
-      const catNames = {
-        'science': 'විද්‍යාව',
-        'mind': 'මනස',
-        'space': 'අවකාශය',
-        'philosophy': 'දර්ශනය',
-        'paranormal': 'අසාමාන්‍ය',
-        'history': 'ඉතිහාසය'
-      };
-      
-      if (catNames[selectedCategory]) {
-        document.querySelector('.page-header h1').innerText = catNames[selectedCategory] + ' ලිපි';
-        document.querySelector('.page-header p').innerText = catNames[selectedCategory] + ' ගැන අප විසින් ලියන ලද ලිපි මෙතනින් කියවන්න.';
-      }
-
-      // ලිපි නැත්නම් පණිවිඩයක් පෙන්නන්න
-      if (!foundAny) {
-        const section = document.querySelector('.section');
-        section.innerHTML = '<p style="text-align:center; color:var(--muted); padding: 40px;">මේ මාතෘකාවට අදාළ ලිපි තාම එකතු කරලා නැහැ.</p>';
-      }
-    }
-  });
-  // Mobile menu toggle
+    // Mobile menu toggle
   document.getElementById('menuBtn').addEventListener('click', ()=>{
     const links = document.getElementById('navLinks');
     if(links.style.display === 'flex'){
@@ -546,5 +504,55 @@ img{max-width:100%; display:block}
     });
   });
 </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // URL එකෙන් category එක ගන්නවා (උදා: all-articles.html?category=mind)
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedCategory = urlParams.get('category');
+    
+    // හැම කාඩ් එකක්ම ගන්නවා
+    const cards = document.querySelectorAll('.card');
+
+    // මුලින්ම හැම කාඩ් එකක්ම පෙන්නන්න
+    cards.forEach(card => card.style.display = 'flex');
+
+    if (selectedCategory) {
+      let foundAny = false;
+
+      cards.forEach(card => {
+        // data-category එක පරීක්ෂා කරනවා
+        const cardCat = card.getAttribute('data-category');
+        
+        if (cardCat === selectedCategory) {
+          card.style.display = 'flex'; // පෙන්නන්න
+          foundAny = true;
+        } else {
+          card.style.display = 'none'; // හංගන්න
+        }
+      });
+
+      // පිටුවේ මාතෘකාව වෙනස් කිරීම
+      const catNames = {
+        'science': 'විද්‍යාව',
+        'mind': 'මනස',
+        'space': 'අවකාශය',
+        'philosophy': 'දර්ශනය',
+        'paranormal': 'අසාමාන්‍ය',
+        'history': 'ඉතිහාසය'
+      };
+      
+      if (catNames[selectedCategory]) {
+        document.querySelector('.page-header h1').innerText = catNames[selectedCategory] + ' ලිපි';
+        document.querySelector('.page-header p').innerText = catNames[selectedCategory] + ' ගැන අප විසින් ලියන ලද ලිපි.';
+      }
+
+      // ලිපි නැත්නම් පණිවිඩයක් පෙන්නන්න
+      if (!foundAny) {
+        const section = document.querySelector('.section');
+        section.innerHTML = '<p style="text-align:center; color:var(--muted); padding: 40px; font-size: 1.2rem;">මේ මාතෘකාවට අදාළ ලිපි තාම එකතු කරලා නැහැ.</p>';
+      }
+    }
+  });
+</script>  
 </body>
 </html>
